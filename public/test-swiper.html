@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار Swiper Loop</title>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .swiper {
+            width: 100%;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .swiper-slide {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .testimonial-slide {
+            background: #e3f2fd;
+        }
+        .partner-slide {
+            background: #f3e5f5;
+        }
+        .info-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>اختبار حل مشكلة Swiper Loop</h1>
+    
+    <div class="info-box">
+        <h3>معلومات الحل:</h3>
+        <p>تم إضافة دالة <code>handleSwiperLoopIssues</code> التي تقوم تلقائياً بـ:</p>
+        <ul>
+            <li>التحقق من عدد الشرائح المتاحة</li>
+            <li>إذا كان عدد الشرائح أقل من <code>slidesPerView * 2</code>: تقوم بتعديل الإعدادات</li>
+            <li>إذا كان عدد الشرائح أقل من 3: تعطيل loop و autoplay</li>
+            <li>إضافة خيارات لتحسين الأداء: <code>loopAdditionalSlides</code>, <code>loopFillGroupWithBlank</code></li>
+        </ul>
+    </div>
+
+    <!-- Testimonials Swiper مع 2 شرائح فقط (مشكلة) -->
+    <h2>Testimonials Swiper (2 شرائح فقط)</h2>
+    <div class="swiper testimonials-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide testimonial-slide">رأي العميل 1</div>
+            <div class="swiper-slide testimonial-slide">رأي العميل 2</div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <!-- Partners Swiper مع 4 شرائح -->
+    <h2>Partners Swiper (4 شرائح)</h2>
+    <div class="swiper partners-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide partner-slide">شريك 1</div>
+            <div class="swiper-slide partner-slide">شريك 2</div>
+            <div class="swiper-slide partner-slide">شريك 3</div>
+            <div class="swiper-slide partner-slide">شريك 4</div>
+        </div>
+        <div class="swiper-pagination partner-pagination"></div>
+        <div class="swiper-button-next partner-nav"></div>
+        <div class="swiper-button-prev partner-nav"></div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Custom JS مع الحل -->
+    <script>
+        // ===================================
+        // دالة مساعدة لمعالجة مشكلة loop في Swiper
+        // ===================================
+        function handleSwiperLoopIssues(swiperElement, swiperConfig) {
+            // التحقق من عدد الشرائح المتاحة
+            const slides = swiperElement.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)');
+            const slidesCount = slides.length;
+            
+            // الحصول على slidesPerView الافتراضي
+            const defaultSlidesPerView = swiperConfig.slidesPerView || 1;
+            
+            // إذا كان عدد الشرائح أقل من slidesPerView * 2، نحتاج لمعالجة المشكلة
+            if (slidesCount < defaultSlidesPerView * 2) {
+                console.warn(`Swiper: عدد الشرائح (${slidesCount}) غير كافٍ لوضع loop مع slidesPerView=${defaultSlidesPerView}.`);
+                
+                // خيار 1: تقليل slidesPerView إذا كان ذلك ممكناً
+                if (slidesCount >= 2) {
+                    // تعديل slidesPerView ليكون أقل
+                    const newSlidesPerView = Math.min(defaultSlidesPerView, Math.floor(slidesCount / 2));
+                    
+                    if (newSlidesPerView < defaultSlidesPerView) {
+                        // تعديل breakpoints أيضاً
+                        if (swiperConfig.breakpoints) {
+                            Object.keys(swiperConfig.breakpoints).forEach(breakpoint => {
+                                const bpConfig = swiperConfig.breakpoints[breakpoint];
+                                if (bpConfig.slidesPerView > newSlidesPerView) {
+                                    bpConfig.slidesPerView = newSlidesPerView;
+                                }
+                            });
+                        }
+                        
+                        swiperConfig.slidesPerView = newSlidesPerView;
+                        console.info(`Swiper: تم تعديل slidesPerView إلى ${newSlidesPerView} لتحسين أداء loop.`);
+                    }
+                }
+                
+                // خيار 2: إضافة خيارات لتحسين loop
+                swiperConfig.loopAdditionalSlides = 1;
+                swiperConfig.loopFillGroupWithBlank = true;
+                swiperConfig.watchSlidesProgress = true;
+                
+                // إذا كان عدد الشرائح أقل من 3، تعطيل loop
+                if (slidesCount < 3) {
+                    swiperConfig.loop = false;
+                    swiperConfig.autoplay = false;
+                    console.warn(`Swiper: عدد الشرائح (${slidesCount}) قليل جداً. تم تعطيل loop و autoplay.`);
+                }
+            } else {
+                console.info(`Swiper: عدد الشرائح (${slidesCount}) كافٍ لوضع loop مع slidesPerView=${defaultSlidesPerView}.`);
+            }
+            
+            return swiperConfig;
+        }
+
+        // Testimonials Swiper
+        const testimonialsSwiperElement = document.querySelector('.testimonials-swiper');
+        let testimonialsConfig = {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        };
+
+        if (testimonialsSwiperElement) {
+            testimonialsConfig = handleSwiperLoopIssues(testimonialsSwiperElement, testimonialsConfig);
+        }
+
+        const testimonialsSwiper = new Swiper('.testimonials-swiper', testimonialsConfig);
+
+        // Partners Swiper
+        const partnersSwiperElement = document.querySelector('.partners-swiper');
+        let partnersConfig = {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.partner-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next.partner-nav',
+                prevEl: '.swiper-button-prev.partner-nav',
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+                1280: { slidesPerView: 4 }
+            }
+        };
+
+        if (partnersSwiperElement) {
+            partnersConfig = handleSwiperLoopIssues(partnersSwiperElement, partnersConfig);
+        }
+
+        const partnersSwiper = new Swiper('.partners-swiper', partnersConfig);
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/**
+ * Font Awesome Fallback CSS
+ * Basic icon fallback using Unicode characters when Font Awesome fails
+ */
+
+/* Fallback for common icons used in the website */
+.fa-home::before { content: "🏠"; }
+.fa-info-circle::before { content: "ℹ️"; }
+.fa-cogs::before { content: "⚙️"; }
+.fa-briefcase::before { content: "💼"; }
+.fa-comments::before { content: "💬"; }
+.fa-handshake::before { content: "🤝"; }
+.fa-envelope::before { content: "✉️"; }
+.fa-phone::before { content: "📞"; }
+.fa-map-marker-alt::before { content: "📍"; }
+.fa-check::before { content: "✅"; }
+.fa-times::before { content: "❌"; }
+.fa-search::before { content: "🔍"; }
+.fa-bars::before { content: "☰"; }
+.fa-chevron-right::before { content: "›"; }
+.fa-chevron-left::before { content: "‹"; }
+.fa-chevron-up::before { content: "↑"; }
+.fa-chevron-down::before { content: "↓"; }
+.fa-star::before { content: "★"; }
+.fa-star-half-alt::before { content: "⭐"; }
+.fa-quote-left::before { content: "❝"; }
+.fa-quote-right::before { content: "❞"; }
+.fa-share-alt::before { content: "🔗"; }
+.fa-external-link-alt::before { content: "↗"; }
+.fa-download::before { content: "📥"; }
+.fa-upload::before { content: "📤"; }
+.fa-print::before { content: "🖨️"; }
+.fa-save::before { content: "💾"; }
+.fa-trash-alt::before { content: "🗑️"; }
+.fa-edit::before { content: "✏️"; }
+.fa-plus::before { content: "➕"; }
+.fa-minus::before { content: "➖"; }
+.fa-eye::before { content: "👁️"; }
+.fa-eye-slash::before { content: "👁️‍🗨️"; }
+.fa-lock::before { content: "🔒"; }
+.fa-unlock::before { content: "🔓"; }
+.fa-user::before { content: "👤"; }
+.fa-users::before { content: "👥"; }
+.fa-cog::before { content: "⚙️"; }
+.fa-wrench::before { content: "🔧"; }
+.fa-tools::before { content: "🛠️"; }
+.fa-calendar-alt::before { content: "📅"; }
+.fa-clock::before { content: "🕒"; }
+.fa-bell::before { content: "🔔"; }
+.fa-exclamation-triangle::before { content: "⚠️"; }
+.fa-info::before { content: "ℹ️"; }
+.fa-question-circle::before { content: "❓"; }
+.fa-arrow-right::before { content: "→"; }
+.fa-arrow-left::before { content: "←"; }
+.fa-arrow-up::before { content: "↑"; }
+.fa-arrow-down::before { content: "↓"; }
+.fa-long-arrow-alt-right::before { content: "⟶"; }
+.fa-long-arrow-alt-left::before { content: "⟵"; }
+.fa-sync-alt::before { content: "🔄"; }
+.fa-redo::before { content: "↻"; }
+.fa-undo::before { content: "↺"; }
+.fa-spinner::before { content: "⏳"; }
+.fa-circle-notch::before { content: "🌀"; }
+
+/* Social media icons */
+.fa-facebook-f::before { content: "f"; font-weight: bold; }
+.fa-twitter::before { content: "t"; font-weight: bold; }
+.fa-linkedin-in::before { content: "in"; font-weight: bold; }
+.fa-instagram::before { content: "ig"; font-weight: bold; }
+.fa-youtube::before { content: "YT"; font-weight: bold; }
+.fa-whatsapp::before { content: "WA"; font-weight: bold; }
+.fa-telegram::before { content: "TG"; font-weight: bold; }
+
+/* Hide the original Font Awesome icons when fallback is active */
+.fontawesome-fallback-active .fas,
+.fontawesome-fallback-active .far,
+.fontawesome-fallback-active .fab,
+.fontawesome-fallback-active .fal {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    speak: never;
+}
+
+/* Style for fallback icons */
+.fontawesome-fallback-active [class^="fa-"]::before,
+.fontawesome-fallback-active [class*=" fa-"]::before {
+    display: inline-block;
+    margin-right: 0.3em;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Specific styling for social media fallback */
+.fontawesome-fallback-active .fa-facebook-f::before {
+    color: #1877F2;
+    background: white;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.fontawesome-fallback-active .fa-twitter::before {
+    color: #1DA1F2;
+    background: white;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.fontawesome-fallback-active .fa-linkedin-in::before {
+    color: #0077B5;
+    background: white;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.fontawesome-fallback-active .fa-instagram::before {
+    color: #E4405F;
+    background: white;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
