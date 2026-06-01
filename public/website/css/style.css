@@ -1648,3 +1648,99 @@ body {
 .partner-card {
     animation: fadeInUp 0.6s ease-out;
 }
+/* ===================================
+   Social Media Navigation Styles
+   =================================== */
+
+.nav-social-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.nav-social-link:hover {
+    background: var(--secondary-color);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Social Media Buttons in Contact Section */
+.social-links .btn {
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.social-links .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-outline-primary {
+    border-color: #1877f2;
+    color: #1877f2;
+}
+
+.btn-outline-primary:hover {
+    background: #1877f2;
+    border-color: #1877f2;
+}
+
+.btn-outline-info {
+    border-color: #1da1f2;
+    color: #1da1f2;
+}
+
+.btn-outline-info:hover {
+    background: #1da1f2;
+    border-color: #1da1f2;
+}
+
+.btn-outline-danger {
+    border-color: #e4405f;
+    color: #e4405f;
+}
+
+.btn-outline-danger:hover {
+    background: #e4405f;
+    border-color: #e4405f;
+}
+
+/* Responsive Social Media */
+@media (max-width: 992px) {
+    .nav-social-links {
+        display: none;
+    }
+    
+    .social-links .btn {
+        min-width: 100px;
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .social-links .btn {
+        min-width: 90px;
+        font-size: 0.85rem;
+        padding: 0.3rem 0.6rem;
+    }
+}

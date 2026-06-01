@@ -601,6 +601,38 @@
                                 </div>
                             </div>
                         @endif
+
+                        <!-- Social Media Links -->
+                        @if($companyInfo && ($companyInfo->facebook_url || $companyInfo->twitter_url || $companyInfo->linkedin_url || $companyInfo->instagram_url))
+                            <div class="contact-item">
+                                <i class="fas fa-share-alt contact-icon"></i>
+                                <div>
+                                    <h6>تابعنا على:</h6>
+                                    <div class="social-links mt-2">
+                                        @if($companyInfo->facebook_url)
+                                            <a href="{{ $companyInfo->facebook_url }}" target="_blank" class="btn btn-outline-primary btn-sm me-2 mb-2" title="Facebook">
+                                                <i class="fab fa-facebook-f me-1"></i> Facebook
+                                            </a>
+                                        @endif
+                                        @if($companyInfo->twitter_url)
+                                            <a href="{{ $companyInfo->twitter_url }}" target="_blank" class="btn btn-outline-info btn-sm me-2 mb-2" title="Twitter">
+                                                <i class="fab fa-twitter me-1"></i> Twitter
+                                            </a>
+                                        @endif
+                                        @if($companyInfo->linkedin_url)
+                                            <a href="{{ $companyInfo->linkedin_url }}" target="_blank" class="btn btn-outline-primary btn-sm me-2 mb-2" title="LinkedIn">
+                                                <i class="fab fa-linkedin-in me-1"></i> LinkedIn
+                                            </a>
+                                        @endif
+                                        @if($companyInfo->instagram_url)
+                                            <a href="{{ $companyInfo->instagram_url }}" target="_blank" class="btn btn-outline-danger btn-sm me-2 mb-2" title="Instagram">
+                                                <i class="fab fa-instagram me-1"></i> Instagram
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
