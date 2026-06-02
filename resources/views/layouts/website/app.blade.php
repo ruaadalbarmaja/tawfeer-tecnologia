@@ -100,33 +100,6 @@
                             +966 56 657 8146
                         </a>
                     </li>
-                    <!-- Social Media Icons in Navbar -->
-                    @if(isset($companyInfo) && $companyInfo)
-                        <li class="nav-item d-none d-lg-block">
-                            <div class="nav-social-links d-flex align-items-center ms-3">
-                                @if($companyInfo->facebook_url)
-                                    <a href="{{ $companyInfo->facebook_url }}" target="_blank" class="nav-social-link me-2" title="Facebook">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                @endif
-                                @if($companyInfo->twitter_url)
-                                    <a href="{{ $companyInfo->twitter_url }}" target="_blank" class="nav-social-link me-2" title="Twitter">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                @endif
-                                @if($companyInfo->linkedin_url)
-                                    <a href="{{ $companyInfo->linkedin_url }}" target="_blank" class="nav-social-link me-2" title="LinkedIn">
-                                        <i class="fab fa-linkedin-in"></i>
-                                    </a>
-                                @endif
-                                @if($companyInfo->instagram_url)
-                                    <a href="{{ $companyInfo->instagram_url }}" target="_blank" class="nav-social-link" title="Instagram">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                @endif
-                            </div>
-                        </li>
-                    @endif
                 </ul>
             </div>
         </div>
@@ -225,7 +198,7 @@
 
     <!-- Custom JS -->
     <script src="{{ asset('public/website/js/script.js') }}"></script>
-    
+
     <!-- Font Awesome Fallback -->
     <script src="{{ asset('public/website/js/fontawesome-fallback.js') }}"></script>
 </body>

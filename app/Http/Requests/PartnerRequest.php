@@ -14,17 +14,14 @@ class PartnerRequest extends FormRequest
     public function rules(): array
     {
         $rules = [
-            'name' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'website' => ['nullable', 'url', 'max:255'],
             'order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
         ];
 
         if ($this->isMethod('POST')) {
-            $rules['logo'] = ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', 'max:2048'];
+            $rules['image'] = ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp'];
         } else {
-            $rules['logo'] = ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', 'max:2048'];
+            $rules['image'] = ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp'];
         }
 
         return $rules;
@@ -33,10 +30,7 @@ class PartnerRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'name' => 'اسم الشريك',
-            'logo' => 'الشعار',
-            'description' => 'الوصف',
-            'website' => 'الموقع الإلكتروني',
+            'image' => 'الشعار',
             'order' => 'الترتيب',
             'is_active' => 'الحالة',
         ];

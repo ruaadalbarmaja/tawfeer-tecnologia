@@ -507,8 +507,8 @@
                                 <div class="swiper-slide">
                                     <div class="partner-card">
                                         <div class="partner-logo-container">
-                                            @if($partner->logo)
-                                                <img src="{{ asset('public/storage/' . $partner->logo) }}"
+                                            @if($partner->image)
+                                                <img src="{{ asset('public/storage/' . $partner->image) }}"
                                                      alt="{{ $partner->name }}"
                                                      class="partner-logo">
                                             @else

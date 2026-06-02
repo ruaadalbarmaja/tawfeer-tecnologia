@@ -25,7 +25,7 @@ class CompanyInfoRequest extends FormRequest
             'name' => 'required|string|max:255',
             'description' => 'required|string',
             'about' => 'required|string',
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:255',
             'whatsapp' => 'nullable|string|max:255',

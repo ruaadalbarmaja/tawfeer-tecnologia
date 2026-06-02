@@ -10,10 +10,7 @@ class Partner extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'logo',
-        'description',
-        'website',
+        'image',
         'order',
         'is_active',
     ];
