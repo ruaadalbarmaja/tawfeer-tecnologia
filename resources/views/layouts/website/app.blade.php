@@ -25,7 +25,7 @@
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('public/website/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('public/website/css/style.css?v=0.0.1') }}">
 </head>
 
 <body>
@@ -197,7 +197,7 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('public/website/js/script.js') }}"></script>
+    <script src="{{ asset('public/website/js/script.js?v=0.0.1') }}"></script>
 
     <!-- Font Awesome Fallback -->
     <script src="{{ asset('public/website/js/fontawesome-fallback.js') }}"></script>
