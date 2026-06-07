@@ -27,7 +27,7 @@
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('public/website/css/style.css?v=0.0.1') }}">
+    <link rel="stylesheet" href="{{ asset('public/website/css/style.css?v=0.0.2') }}">
 </head>
 
 <body>
