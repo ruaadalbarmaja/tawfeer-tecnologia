@@ -13,13 +13,15 @@
     <meta property="og:description" content="رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('/') }}">
-    <meta property="og:image" content="{{ isset($companyInfo) && $companyInfo && $companyInfo->logo ? asset('public/storage/' . $companyInfo->logo) : asset('public/website/images/logo.png') }}">
+    <meta property="og:image"
+        content="{{ isset($companyInfo) && $companyInfo && $companyInfo->logo ? asset('public/storage/' . $companyInfo->logo) : asset('public/website/images/logo.png') }}">
     <title>{{ isset($companyInfo) && $companyInfo ? $companyInfo->name : 'شركة توفير التكنولوجيا' }}</title>
 
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
     <!-- Google Fonts Arabic -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Swiper CSS -->
@@ -35,7 +37,7 @@
         <div class="container">
             <!-- Brand/Logo -->
             <a class="navbar-brand" href="#home">
-                @if(isset($companyInfo) && $companyInfo && $companyInfo->logo)
+                @if (isset($companyInfo) && $companyInfo && $companyInfo->logo)
                     <img src="{{ asset('public/storage/' . $companyInfo->logo) }}" alt="{{ $companyInfo->name }}" class="navbar-logo">
                 @else
                     <img src="{{ asset('public/website/images/default.jpg') }}" alt="شركة توفير التكنولوجيا" class="navbar-logo">
@@ -118,76 +120,78 @@
                         الصناعية بجميع أحجامها وأنواعها.
                     </p>
                     <div class="social-links">
-                        @if(isset($companyInfo) && $companyInfo && $companyInfo->facebook_url)
+                        @if (isset($companyInfo) && $companyInfo && $companyInfo->facebook_url)
                             <a href="{{ $companyInfo->facebook_url }}" target="_blank" class="footer-link me-3" title="Facebook">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
                         @endif
-                        @if(isset($companyInfo) && $companyInfo && $companyInfo->twitter_url)
+                        @if (isset($companyInfo) && $companyInfo && $companyInfo->twitter_url)
                             <a href="{{ $companyInfo->twitter_url }}" target="_blank" class="footer-link me-3" title="Twitter">
                                 <i class="fab fa-twitter"></i>
                             </a>
                         @endif
-                        @if(isset($companyInfo) && $companyInfo && $companyInfo->linkedin_url)
+                        @if (isset($companyInfo) && $companyInfo && $companyInfo->linkedin_url)
                             <a href="{{ $companyInfo->linkedin_url }}" target="_blank" class="footer-link me-3" title="LinkedIn">
                                 <i class="fab fa-linkedin-in"></i>
                             </a>
                         @endif
-                        @if(isset($companyInfo) && $companyInfo && $companyInfo->instagram_url)
+                        @if (isset($companyInfo) && $companyInfo && $companyInfo->instagram_url)
                             <a href="{{ $companyInfo->instagram_url }}" target="_blank" class="footer-link" title="Instagram">
                                 <i class="fab fa-instagram"></i>
-                            </a>
-                        @endif
+                            </a> @endif
                     </div>
                 </div>
 
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5 class="footer-title">روابط سريعة</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#home" class="footer-link">الرئيسية</a></li>
-                        <li><a href="#about" class="footer-link">من نحن</a></li>
-                        <li><a href="#services" class="footer-link">خدماتنا</a></li>
-                        <li><a href="#work" class="footer-link">أعمالنا</a></li>
-                        <li><a href="#contact" class="footer-link">اتصل بنا</a></li>
-                    </ul>
-                </div>
+                <div class="col-lg-2
+        col-md-6 mb-4">
+    <h5 class="footer-title">روابط سريعة</h5>
+    <ul class="list-unstyled">
+        <li><a href="#home" class="footer-link">الرئيسية</a></li>
+        <li><a href="#about" class="footer-link">من نحن</a></li>
+        <li><a href="#services" class="footer-link">خدماتنا</a></li>
+        <li><a href="#work" class="footer-link">أعمالنا</a></li>
+        <li><a href="#contact" class="footer-link">اتصل بنا</a></li>
+    </ul>
+    </div>
 
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 class="footer-title">خدماتنا</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="footer-link">تصنيع الخزانات</a></li>
-                        <li><a href="#" class="footer-link">الهياكل الفولاذية</a></li>
-                        <li><a href="#" class="footer-link">قطع الغيار</a></li>
-                        <li><a href="#" class="footer-link">أعمال الصيانة</a></li>
-                        <li><a href="#" class="footer-link">التصنيع حسب الطلب</a></li>
-                    </ul>
-                </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="footer-title">خدماتنا</h5>
+        <ul class="list-unstyled">
+            <li><a href="#" class="footer-link">تصنيع الخزانات</a></li>
+            <li><a href="#" class="footer-link">الهياكل الفولاذية</a></li>
+            <li><a href="#" class="footer-link">قطع الغيار</a></li>
+            <li><a href="#" class="footer-link">أعمال الصيانة</a></li>
+            <li><a href="#" class="footer-link">التصنيع حسب الطلب</a></li>
+        </ul>
+    </div>
 
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 class="footer-title">معلومات التواصل</h5>
-                    <ul class="list-unstyled">
-                        <li class="footer-link"><i class="fas fa-map-marker-alt me-2"></i>الرياض – السلي – شارع الصفاء
-                        </li>
-                        <li class="footer-link"><i class="fas fa-phone me-2"></i>+966 56 657 8146</li>
-                        <li class="footer-link"><i class="fas fa-envelope me-2"></i>info@twfeertechno.com</li>
-                    </ul>
-                </div>
-            </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="footer-title">معلومات التواصل</h5>
+        <ul class="list-unstyled">
+            <li class="footer-link"><i class="fas fa-map-marker-alt me-2"></i> {{ $companyInfo->address }}
+            </li>
+            <li class="footer-link"><i class="fas fa-phone me-2"></i>{{ $companyInfo->phone }}</li>
+            <li class="footer-link"><i class="fas fa-envelope me-2"></i>{{ $companyInfo->email }}</li>
+        </ul>
+    </div>
+    </div>
 
-            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+    <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
 
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p class="mb-0 text-light">&copy; 2026 شركة توفير التكنولوجيا. جميع الحقوق محفوظة.</p>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-0 text-light">
-                        تصميم وتطوير:
-                         فريق رواد البرمجة
-                    </p>
-                </div>
-            </div>
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <p class="mb-0 text-light">&copy; 2026 شركة توفير التكنولوجيا. جميع الحقوق محفوظة.</p>
         </div>
+        <div class="col-md-6 text-md-end">
+            <p class="mb-0 text-light">
+                تصميم وتطوير:
+                <a href="https://ruaadalbarmaja.com">
+                    رواد البرمجة
+                </a>
+            </p>
+        </div>
+    </div>
+    </div>
     </footer>
 
     <!-- Bootstrap JS -->
@@ -201,6 +205,6 @@
 
     <!-- Font Awesome Fallback -->
     <script src="{{ asset('public/website/js/fontawesome-fallback.js') }}"></script>
-</body>
+    </body>
 
 </html>

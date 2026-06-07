@@ -19,7 +19,7 @@ class HomeController extends Controller
      */
     public function index(): View
     {
-        $companyInfo = CompanyInfo::where('is_active', true)->first();
+        $companyInfo = CompanyInfo::first();
 
         $services = Service::where('is_active', true)
             ->orderBy('order')
