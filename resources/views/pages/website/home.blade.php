@@ -48,14 +48,14 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h2 class="section-title">نبذة عن الشركة </h2>
+                    <h2 class="section-title">نبذة عن توفير التكنولوجيا</h2>
                 </div>
             </div>
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4">
                     <div class="about-content">
                         <p class="lead">
-                            {{ $companyInfo->about ?? 'نحن شركة توفير التكنولوجيا تأسست عام 1990 في مدينة الرياض - حي السلي، كإحدى الشركات الرائدة في مجال تصنيع وتشكيل المعادن.' }}
+                            {{ $companyInfo->about ?? 'نحن توفير التكنولوجيا تأسست عام 1990 في مدينة الرياض - حي السلي، كإحدى الشركات الرائدة في مجال تصنيع وتشكيل المعادن.' }}
                         </p>
                     </div>
                 </div>
