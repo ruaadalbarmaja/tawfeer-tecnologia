@@ -5,17 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="توفير التكنولوجيا - رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990. تصنيع الخزانات الصناعية والهياكل المعدنية بأعلى معايير الجودة.">
-    <meta name="keywords" content="تصنيع المعادن, خزانات صناعية, هياكل معدنية, توفير التكنولوجيا, الرياض">
-    <meta name="author" content="توفير التكنولوجيا">
+        content="توفير التكنولوجيا للصناعات المعدنية - رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990. تصنيع الخزانات الصناعية والهياكل المعدنية بأعلى معايير الجودة.">
+    <meta name="keywords" content="تصنيع المعادن, خزانات صناعية, هياكل معدنية, توفير التكنولوجيا للصناعات المعدنية, الرياض">
+    <meta name="author" content="توفير التكنولوجيا للصناعات المعدنية">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="توفير التكنولوجيا">
+    <meta property="og:title" content="توفير التكنولوجيا للصناعات المعدنية">
     <meta property="og:description" content="رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:image"
         content="{{ isset($companyInfo) && $companyInfo && $companyInfo->logo ? asset('public/storage/' . $companyInfo->logo) : asset('public/website/images/logo.png') }}">
-    <title>{{ isset($companyInfo) && $companyInfo ? $companyInfo->name : 'توفير التكنولوجيا' }}</title>
+    <title>{{ isset($companyInfo) && $companyInfo ? $companyInfo->name : 'توفير التكنولوجيا للصناعات المعدنية' }}</title>
 
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -114,7 +114,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6 mb-4">
-                    <h5 class="footer-title">توفير التكنولوجيا</h5>
+                    <h5 class="footer-title">توفير التكنولوجيا للصناعات المعدنية</h5>
                     <p class="text-light grey-text-with-shadow">
                         رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990، نقدم خدمات متميزة في تصميم وتصنيع الخزانات
                         الصناعية بجميع أحجامها وأنواعها.
@@ -180,12 +180,12 @@
 
     <div class="row align-items-center">
         <div class="col-md-6">
-            <p class="mb-0 text-light">&copy; 2026 توفير التكنولوجيا. جميع الحقوق محفوظة.</p>
+            <p class="mb-0 text-light">&copy; 2026 توفير التكنولوجيا للصناعات المعدنية. جميع الحقوق محفوظة.</p>
         </div>
         <div class="col-md-6 text-md-end">
             <p class="mb-0 text-light">
                 تصميم وتطوير:
-                <a href="https://ruaadalbarmaja.com">
+                <a href="https://ruaadalbarmaja.com" style="text-decoration: none; color: #fff;">
                     رواد البرمجة
                 </a>
             </p>
