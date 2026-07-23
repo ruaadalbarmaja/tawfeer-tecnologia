@@ -269,7 +269,7 @@ body {
 }
 
 .hero-title {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
@@ -280,12 +280,6 @@ body {
     font-weight: 600;
     margin-bottom: 1rem;
     color: var(--secondary-color);
-}
-
-.hero-description {
-    font-size: 1.2rem;
-    line-height: 1.8;
-    color: rgba(255, 255, 255, 0.95);
 }
 
 .hero-buttons {
@@ -614,10 +608,6 @@ body {
         font-size: 1.4rem;
     }
 
-    .hero-description {
-        font-size: 1rem;
-    }
-
     .stat-number {
         font-size: 2.5rem;
     }
@@ -676,10 +666,6 @@ body {
 
     .hero-subtitle {
         font-size: 1rem;
-    }
-
-    .hero-description {
-        font-size: 0.9rem;
     }
 
     .stat-number {
@@ -1732,7 +1718,7 @@ body {
     .nav-social-links {
         display: none;
     }
-    
+
     .social-links .btn {
         min-width: 100px;
         font-size: 0.9rem;

@@ -21,9 +21,6 @@
                     <p class="hero-subtitle grey-text-with-shadow">
                         {{ $companyInfo->description ?? 'رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990' }}
                     </p>
-                    <p class="hero-description mb-4 grey-text-with-shadow">
-                        {{ Str::limit($companyInfo->about ?? 'نمتلك خبرة تمتد لأكثر من 30 عاماً في تصميم وتصنيع الخزانات الصناعية بجميع أحجامها وأنواعها، ونتميز بجودة الإنتاج ودقة التصنيع', 200) }}
-                    </p>
                     <div class="hero-buttons">
                         <a href="#contact" class="btn btn-primary-custom btn-lg me-3 gpu-accelerated">
                             <i class="fas fa-phone me-2"></i>
@@ -51,14 +48,14 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h2 class="section-title">نبذة عن الشركة </h2>
+                    <h2 class="section-title">نبذة عن توفير التكنولوجيا للصناعات المعدنية</h2>
                 </div>
             </div>
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4">
                     <div class="about-content">
                         <p class="lead">
-                            {{ $companyInfo->about ?? 'نحن شركة توفير التكنولوجيا تأسست عام 1990 في مدينة الرياض - حي السلي، كإحدى الشركات الرائدة في مجال تصنيع وتشكيل المعادن.' }}
+                            {{ $companyInfo->about ?? 'نحن توفير التكنولوجيا للصناعات المعدنية تأسست عام 1990 في مدينة الرياض - حي السلي، كإحدى الشركات الرائدة في مجال تصنيع وتشكيل المعادن.' }}
                         </p>
                     </div>
                 </div>
@@ -572,7 +569,7 @@
                             <i class="fas fa-map-marker-alt contact-icon"></i>
                             <div>
                                 <h6>العنوان:</h6>
-                                <p class="mb-0">{{ $companyInfo->address ?? 'الرياض – السلي – شارع الصفاء' }}</p>
+                                <p class="mb-0">{{ $companyInfo->address }}</p>
                             </div>
                         </div>
 
@@ -580,7 +577,7 @@
                             <i class="fas fa-envelope contact-icon"></i>
                             <div>
                                 <h6>البريد الإلكتروني:</h6>
-                                <p class="mb-0">{{ $companyInfo->email ?? 'info@twfeertechno.com' }}</p>
+                                <p class="mb-0">{{ $companyInfo->email }}</p>
                             </div>
                         </div>
 
@@ -588,7 +585,7 @@
                             <i class="fas fa-phone contact-icon"></i>
                             <div>
                                 <h6>الهاتف:</h6>
-                                <p class="mb-0">{{ $companyInfo->phone ?? '+966 56 657 8146' }}</p>
+                                <p class="mb-0">{{ $companyInfo->phone }}</p>
                             </div>
                         </div>
 
