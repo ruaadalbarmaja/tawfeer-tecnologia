@@ -28,6 +28,7 @@ class CompanyInfo extends Model
         'twitter_url',
         'linkedin_url',
         'instagram_url',
+        'tiktok_url',
         'is_active',
     ];
 

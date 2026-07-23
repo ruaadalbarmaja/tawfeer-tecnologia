@@ -238,7 +238,7 @@
             </div>
 
             <!-- Social Media -->
-            @if($companyInfo->facebook_url || $companyInfo->twitter_url || $companyInfo->linkedin_url || $companyInfo->instagram_url)
+            @if($companyInfo->facebook_url || $companyInfo->twitter_url || $companyInfo->linkedin_url || $companyInfo->instagram_url || $companyInfo->tiktok_url)
             <div>
                 <h3 class="text-xl font-bold text-secondary-900 mb-4 flex items-center gap-2">
                     <i class="fas fa-share-alt text-amber-500"></i>
@@ -293,6 +293,19 @@
                             <p class="text-sm font-semibold text-secondary-700 mb-1">Instagram</p>
                             <a href="{{ $companyInfo->instagram_url }}" class="text-amber-600 hover:text-amber-700 break-all" target="_blank">
                                 {{ $companyInfo->instagram_url }}
+                            </a>
+                        </div>
+                    </div>
+                    @endif
+                    @if($companyInfo->tiktok_url)
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-secondary-700 mb-1">TikTok</p>
+                            <a href="{{ $companyInfo->tiktok_url }}" class="text-amber-600 hover:text-amber-700 break-all" target="_blank">
+                                {{ $companyInfo->tiktok_url }}
                             </a>
                         </div>
                     </div>

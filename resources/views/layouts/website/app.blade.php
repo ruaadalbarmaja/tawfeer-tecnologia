@@ -25,7 +25,7 @@
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('public/website/css/style.css?v=0.0.1') }}">
+    <link rel="stylesheet" href="{{ asset('public/website/css/style.css?v=0.0.2') }}">
 </head>
 
 <body>
@@ -36,9 +36,9 @@
             <!-- Brand/Logo -->
             <a class="navbar-brand" href="#home">
                 @if(isset($companyInfo) && $companyInfo && $companyInfo->logo)
-                    <img src="{{ asset('public/storage/' . $companyInfo->logo) }}" alt="{{ $companyInfo->name }}" class="navbar-logo">
+                <img src="{{ asset('public/storage/' . $companyInfo->logo) }}" alt="{{ $companyInfo->name }}" class="navbar-logo">
                 @else
-                    <img src="{{ asset('public/website/images/default.jpg') }}" alt="شركة توفير التكنولوجيا" class="navbar-logo">
+                <img src="{{ asset('public/website/images/default.jpg') }}" alt="شركة توفير التكنولوجيا" class="navbar-logo">
                 @endif
                 <span class="brand-text"></span>
             </a>
@@ -95,8 +95,8 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link contact-btn" href="tel:+966566578146">
-                            <i class="fas fa-phone me-1"></i>
+                        <a class="nav-link contact-btn" href="https://wa.me/966566578146" target="_blank">
+                            <i class="fab fa-whatsapp me-1"></i>
                             +966 56 657 8146
                         </a>
                     </li>
@@ -119,24 +119,29 @@
                     </p>
                     <div class="social-links">
                         @if(isset($companyInfo) && $companyInfo && $companyInfo->facebook_url)
-                            <a href="{{ $companyInfo->facebook_url }}" target="_blank" class="footer-link me-3" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
+                        <a href="{{ $companyInfo->facebook_url }}" target="_blank" class="me-3" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
                         @endif
                         @if(isset($companyInfo) && $companyInfo && $companyInfo->twitter_url)
-                            <a href="{{ $companyInfo->twitter_url }}" target="_blank" class="footer-link me-3" title="Twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
+                        <a href="{{ $companyInfo->twitter_url }}" target="_blank" class="me-3" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
                         @endif
                         @if(isset($companyInfo) && $companyInfo && $companyInfo->linkedin_url)
-                            <a href="{{ $companyInfo->linkedin_url }}" target="_blank" class="footer-link me-3" title="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
+                        <a href="{{ $companyInfo->linkedin_url }}" target="_blank" class="me-3" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
                         @endif
                         @if(isset($companyInfo) && $companyInfo && $companyInfo->instagram_url)
-                            <a href="{{ $companyInfo->instagram_url }}" target="_blank" class="footer-link" title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
+                        <a href="{{ $companyInfo->instagram_url }}" target="_blank" class="me-3" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        @endif
+                        @if(isset($companyInfo) && $companyInfo && $companyInfo->tiktok_url)
+                        <a href="{{ $companyInfo->tiktok_url }}" target="_blank" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
                         @endif
                     </div>
                 </div>
@@ -183,7 +188,9 @@
                 <div class="col-md-6 text-md-end">
                     <p class="mb-0 text-light">
                         تصميم وتطوير:
-                         فريق رواد البرمجة
+                        <a href="https://ruaadalbarmaja.com" target="_blank" style="text-decoration: none; color: #fff;">
+                            رواد البرمجة
+                        </a>
                     </p>
                 </div>
             </div>

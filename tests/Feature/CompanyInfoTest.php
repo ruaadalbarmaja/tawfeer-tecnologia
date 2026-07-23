@@ -1,8 +1,17 @@
 <?php
 
 use App\Models\CompanyInfo;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+
+uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+    $this->actingAs($this->user);
+});
 
 test('can view company info index page', function () {
     $companyInfo = CompanyInfo::factory()->create();
@@ -41,6 +50,7 @@ test('can update company info', function () {
         'twitter_url' => 'https://twitter.com/updated',
         'linkedin_url' => 'https://linkedin.com/company/updated',
         'instagram_url' => 'https://instagram.com/updated',
+        'tiktok_url' => 'https://tiktok.com/@updated',
         'is_active' => true,
     ];
 
@@ -53,6 +63,7 @@ test('can update company info', function () {
         'name' => 'Updated Company Name',
         'email' => 'updated@example.com',
         'city' => 'جدة',
+        'tiktok_url' => 'https://tiktok.com/@updated',
     ]);
 });
 
@@ -65,7 +76,7 @@ test('can update company info with logo', function () {
         'name' => 'Company with Logo',
         'description' => 'Description',
         'about' => 'About section',
-        'logo' => UploadedFile::fake()->image('logo.jpg'),
+        'logo' => UploadedFile::fake()->create('logo.jpg', 100, 'image/jpeg'),
         'email' => 'test@example.com',
         'phone' => '+966 11 111 1111',
         'address' => 'Address',
@@ -136,11 +147,12 @@ test('validates url format for social media', function () {
         'district' => 'السلي',
         'founded_year' => 2020,
         'facebook_url' => 'not-a-url',
+        'tiktok_url' => 'not-a-url',
     ];
 
     $response = $this->put(route('admin.company-info.update'), $data);
 
-    $response->assertSessionHasErrors('facebook_url');
+    $response->assertSessionHasErrors(['facebook_url', 'tiktok_url']);
 });
 
 test('creates company info if not exists', function () {

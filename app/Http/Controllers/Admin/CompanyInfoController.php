@@ -18,7 +18,14 @@ class CompanyInfoController extends Controller
 
     public function edit()
     {
-        $companyInfo = CompanyInfo::firstOrCreate([]);
+        $companyInfo = CompanyInfo::firstOrCreate([], [
+            'name' => 'شركة توفير التكنولوجيا',
+            'description' => 'رائدون في مجال تصنيع وتشكيل المعادن',
+            'about' => 'شركة توفير التكنولوجيا',
+            'email' => 'info@twfeertechno.com',
+            'phone' => '+966 56 657 8146',
+            'address' => 'الرياض – السلي – شارع الصفاء',
+        ]);
 
         return view('pages.admin.company-info.edit', compact('companyInfo'));
     }
@@ -27,7 +34,14 @@ class CompanyInfoController extends Controller
     {
         $validated = $request->validated();
 
-        $companyInfo = CompanyInfo::firstOrCreate([]);
+        $companyInfo = CompanyInfo::firstOrCreate([], [
+            'name' => 'شركة توفير التكنولوجيا',
+            'description' => 'رائدون في مجال تصنيع وتشكيل المعادن',
+            'about' => 'شركة توفير التكنولوجيا',
+            'email' => 'info@twfeertechno.com',
+            'phone' => '+966 56 657 8146',
+            'address' => 'الرياض – السلي – شارع الصفاء',
+        ]);
 
         if ($request->hasFile('logo')) {
             if ($companyInfo->logo) {

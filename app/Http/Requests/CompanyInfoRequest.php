@@ -38,6 +38,7 @@ class CompanyInfoRequest extends FormRequest
             'twitter_url' => 'nullable|url|max:255',
             'linkedin_url' => 'nullable|url|max:255',
             'instagram_url' => 'nullable|url|max:255',
+            'tiktok_url' => 'nullable|url|max:255',
             'is_active' => 'boolean',
         ];
     }
@@ -66,6 +67,7 @@ class CompanyInfoRequest extends FormRequest
             'twitter_url' => 'رابط Twitter',
             'linkedin_url' => 'رابط LinkedIn',
             'instagram_url' => 'رابط Instagram',
+            'tiktok_url' => 'رابط TikTok',
             'is_active' => 'الحالة',
         ];
     }

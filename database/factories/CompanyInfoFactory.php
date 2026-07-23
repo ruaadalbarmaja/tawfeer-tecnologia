@@ -33,6 +33,7 @@ class CompanyInfoFactory extends Factory
             'twitter_url' => 'https://twitter.com/'.fake()->userName(),
             'linkedin_url' => 'https://linkedin.com/company/'.fake()->userName(),
             'instagram_url' => 'https://instagram.com/'.fake()->userName(),
+            'tiktok_url' => 'https://tiktok.com/@'.fake()->userName(),
             'is_active' => true,
         ];
     }

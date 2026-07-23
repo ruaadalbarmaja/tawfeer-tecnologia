@@ -520,6 +520,28 @@
                             </p>
                         @enderror
                     </div>
+
+                    <!-- TikTok -->
+                    <div>
+                        <label for="tiktok_url" class="block text-sm font-semibold text-secondary-700 mb-2">
+                            <i class="fab fa-tiktok text-black"></i> TikTok
+                        </label>
+                        <div class="input-group-custom">
+                            <i class="fas fa-link input-icon"></i>
+                            <input type="url"
+                                   class="input-with-icon w-full px-4 py-3 border-2 @error('tiktok_url') border-red-500 @else border-secondary-200 @enderror rounded-xl focus:border-amber-500 focus:ring-4 focus:ring-amber-100 transition-all duration-200 outline-none"
+                                   id="tiktok_url"
+                                   name="tiktok_url"
+                                   value="{{ old('tiktok_url', $companyInfo->tiktok_url) }}"
+                                   placeholder="https://tiktok.com/@yourprofile">
+                        </div>
+                        @error('tiktok_url')
+                            <p class="mt-2 text-sm text-red-600 flex items-center">
+                                <i class="fas fa-exclamation-circle mr-1"></i>
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
                 </div>
             </div>
 

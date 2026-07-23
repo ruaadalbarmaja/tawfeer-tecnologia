@@ -603,7 +603,7 @@
                         @endif
 
                         <!-- Social Media Links -->
-                        @if($companyInfo && ($companyInfo->facebook_url || $companyInfo->twitter_url || $companyInfo->linkedin_url || $companyInfo->instagram_url))
+                        @if($companyInfo && ($companyInfo->facebook_url || $companyInfo->twitter_url || $companyInfo->linkedin_url || $companyInfo->instagram_url || $companyInfo->tiktok_url))
                             <div class="contact-item">
                                 <i class="fas fa-share-alt contact-icon"></i>
                                 <div>
@@ -627,6 +627,11 @@
                                         @if($companyInfo->instagram_url)
                                             <a href="{{ $companyInfo->instagram_url }}" target="_blank" class="btn btn-outline-danger btn-sm me-2 mb-2" title="Instagram">
                                                 <i class="fab fa-instagram me-1"></i> Instagram
+                                            </a>
+                                        @endif
+                                        @if($companyInfo->tiktok_url)
+                                            <a href="{{ $companyInfo->tiktok_url }}" target="_blank" class="btn btn-outline-dark btn-sm me-2 mb-2" title="TikTok">
+                                                <i class="fab fa-tiktok me-1"></i> TikTok
                                             </a>
                                         @endif
                                     </div>

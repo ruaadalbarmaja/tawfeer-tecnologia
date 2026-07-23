@@ -29,6 +29,7 @@ return new class extends Migration
             $table->string('twitter_url')->nullable();
             $table->string('linkedin_url')->nullable();
             $table->string('instagram_url')->nullable();
+            $table->string('tiktok_url')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
