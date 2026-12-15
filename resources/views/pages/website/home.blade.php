@@ -6,7 +6,7 @@
         <!-- Video Background -->
         <div class="hero-video-container">
             <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-                poster="{{ $companyInfo && $companyInfo->logo ? asset('public/storage/' . $companyInfo->logo) : asset('public/website/images/default.jpg') }}">
+                poster="{{ $companyInfo?->logo ? asset('public/storage/' . $companyInfo->logo) : asset('public/website/images/default.jpg') }}">
                 <source src="{{ asset('public/website/videos/hero.mp4') }}" type="video/mp4">
                 متصفحك لا يدعم تشغيل الفيديو
             </video>
@@ -17,9 +17,9 @@
         <div class="container hero-content-wrapper">
             <div class="row align-items-center min-vh-100">
                 <div class="col-lg-8 hero-content">
-                    <h1 class="hero-title">{{ $companyInfo->name }}</h1>
+                    <h1 class="hero-title">{{ $companyInfo?->name ?? 'شركة توفير التكنولوجيا' }}</h1>
                     <p class="hero-subtitle grey-text-with-shadow">
-                        {{ $companyInfo->description ?? 'رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990' }}
+                        {{ $companyInfo?->description ?? 'رائدون في مجال تصنيع وتشكيل المعادن منذ عام 1990' }}
                     </p>
                     <div class="hero-buttons">
                         <a href="#contact" class="btn btn-primary-custom btn-lg me-3 gpu-accelerated">
@@ -55,7 +55,7 @@
                 <div class="col-lg-6 mb-4">
                     <div class="about-content">
                         <p class="lead">
-                            {{ $companyInfo->about ?? 'نحن توفير التكنولوجيا للصناعات المعدنية تأسست عام 1990 في مدينة الرياض - حي السلي، كإحدى الشركات الرائدة في مجال تصنيع وتشكيل المعادن.' }}
+                            {{ $companyInfo?->about ?? 'نحن توفير التكنولوجيا للصناعات المعدنية تأسست عام 1990 في مدينة الرياض - حي السلي، كإحدى الشركات الرائدة في مجال تصنيع وتشكيل المعادن.' }}
                         </p>
                     </div>
                 </div>
@@ -109,7 +109,7 @@
                 @empty
                     <div class="col-lg-3 col-md-6 mb-4">
                         <div class="stat-item">
-                            <div class="stat-number">{{ $companyInfo->founded_year ?? '1990' }}</div>
+                            <div class="stat-number">{{ $companyInfo?->founded_year ?? '1990' }}</div>
                             <div class="stat-label">سنة التأسيس</div>
                         </div>
                     </div>
@@ -569,7 +569,7 @@
                             <i class="fas fa-map-marker-alt contact-icon"></i>
                             <div>
                                 <h6>العنوان:</h6>
-                                <p class="mb-0">{{ $companyInfo->address }}</p>
+                                <p class="mb-0">{{ $companyInfo?->address ?? 'الرياض - حي السلي - المملكة العربية السعودية' }}</p>
                             </div>
                         </div>
 
@@ -577,7 +577,7 @@
                             <i class="fas fa-envelope contact-icon"></i>
                             <div>
                                 <h6>البريد الإلكتروني:</h6>
-                                <p class="mb-0">{{ $companyInfo->email }}</p>
+                                <p class="mb-0">{{ $companyInfo?->email ?? 'info@tawfeer-tech.com' }}</p>
                             </div>
                         </div>
 
@@ -585,7 +585,7 @@
                             <i class="fas fa-phone contact-icon"></i>
                             <div>
                                 <h6>الهاتف:</h6>
-                                <p class="mb-0">{{ $companyInfo->phone }}</p>
+                                <p class="mb-0">{{ $companyInfo?->phone ?? '+966 50 000 0000' }}</p>
                             </div>
                         </div>
 

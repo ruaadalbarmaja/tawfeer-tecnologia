@@ -5,7 +5,7 @@
             @if(isset($companyInfo) && $companyInfo && $companyInfo->logo)
                 <img src="{{ asset('public/storage/' . $companyInfo->logo) }}" alt="{{ $companyInfo->name ?? 'Logo' }}" class="h-12 w-auto object-contain">
             @else
-                <span class="text-xl font-bold text-primary-600">{{ $companyInfo->name ?? 'الشركة' }}</span>
+                <span class="text-xl font-bold text-primary-600">{{ $companyInfo?->name ?? 'الشركة' }}</span>
             @endif
         </div>
 
