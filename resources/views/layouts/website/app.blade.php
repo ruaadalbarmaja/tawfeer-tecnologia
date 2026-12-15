@@ -17,13 +17,13 @@
     <title>{{ isset($companyInfo) && $companyInfo ? $companyInfo->name : 'شركة توفير التكنولوجيا' }}</title>
 
     <!-- Bootstrap RTL CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="{{ asset('public/vendor/bootstrap/css/bootstrap.rtl.min.css') }}" rel="stylesheet">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('public/vendor/fontawesome/css/all.min.css') }}">
     <!-- Google Fonts Arabic -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('public/vendor/fonts/cairo/cairo.css') }}" rel="stylesheet">
     <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="{{ asset('public/vendor/swiper/swiper-bundle.min.css') }}">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('public/website/css/style.css?v=0.0.2') }}">
 </head>
@@ -94,12 +94,18 @@
                             اتصل بنا
                         </a>
                     </li>
+                    @php
+                        $whatsappNumber = $companyInfo?->whatsapp ?: $companyInfo?->phone;
+                        $whatsappDigits = $whatsappNumber ? preg_replace('/\D+/', '', $whatsappNumber) : null;
+                    @endphp
+                    @if($whatsappNumber && $whatsappDigits)
                     <li class="nav-item">
-                        <a class="nav-link contact-btn" href="https://wa.me/966566578146" target="_blank">
+                        <a class="nav-link contact-btn" href="https://wa.me/{{ $whatsappDigits }}" target="_blank">
                             <i class="fab fa-whatsapp me-1"></i>
-                            +966 56 657 8146
+                            {{ $whatsappNumber }}
                         </a>
                     </li>
+                    @endif
                 </ul>
             </div>
         </div>
@@ -171,10 +177,18 @@
                 <div class="col-lg-3 col-md-6 mb-4">
                     <h5 class="footer-title">معلومات التواصل</h5>
                     <ul class="list-unstyled">
-                        <li class="footer-link"><i class="fas fa-map-marker-alt me-2"></i>الرياض – السلي – شارع الصفاء
-                        </li>
-                        <li class="footer-link"><i class="fas fa-phone me-2"></i>+966 56 657 8146</li>
-                        <li class="footer-link"><i class="fas fa-envelope me-2"></i>info@twfeertechno.com</li>
+                        @if($companyInfo?->address)
+                        <li class="footer-link"><i class="fas fa-map-marker-alt me-2"></i>{{ $companyInfo->address }}</li>
+                        @endif
+                        @if($companyInfo?->phone)
+                        <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $companyInfo->phone) }}" class="footer-link"><i class="fas fa-phone me-2"></i>{{ $companyInfo->phone }}</a></li>
+                        @endif
+                        @if($companyInfo?->whatsapp && $companyInfo->whatsapp !== $companyInfo->phone)
+                        <li><a href="https://wa.me/{{ preg_replace('/\D+/', '', $companyInfo->whatsapp) }}" target="_blank" class="footer-link"><i class="fab fa-whatsapp me-2"></i>{{ $companyInfo->whatsapp }}</a></li>
+                        @endif
+                        @if($companyInfo?->email)
+                        <li><a href="mailto:{{ $companyInfo->email }}" class="footer-link"><i class="fas fa-envelope me-2"></i>{{ $companyInfo->email }}</a></li>
+                        @endif
                     </ul>
                 </div>
             </div>
@@ -198,10 +212,10 @@
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('public/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
     <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="{{ asset('public/vendor/swiper/swiper-bundle.min.js') }}"></script>
 
     <!-- Custom JS -->
     <script src="{{ asset('public/website/js/script.js?v=0.0.1') }}"></script>

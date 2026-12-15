@@ -6,16 +6,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'لوحة التحكم') - توفير التكنولوجيا</title>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS -->
+    <script src="{{ asset('public/vendor/tailwindcss/tailwindcss.min.js') }}"></script>
 
     <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('public/vendor/fontawesome/css/all.min.css') }}">
 
-    <!-- Google Fonts - Cairo for Arabic -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Cairo Font for Arabic -->
+    <link href="{{ asset('public/vendor/fonts/cairo/cairo.css') }}" rel="stylesheet">
 
     <!-- Notifications CSS -->
     <link rel="stylesheet" href="{{ asset('public/admin/css/notifications.css') }}">

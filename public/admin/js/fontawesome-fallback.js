@@ -44,20 +44,8 @@
     }
 
     function loadFontAwesomeFallback() {
-        // First try alternative CDN
-        const fallbackLink = document.createElement('link');
-        fallbackLink.rel = 'stylesheet';
-        fallbackLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
-        fallbackLink.integrity = 'sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==';
-        fallbackLink.crossOrigin = 'anonymous';
-        fallbackLink.referrerPolicy = 'no-referrer';
-        
-        document.head.appendChild(fallbackLink);
-        
-        // Check again after fallback loads
-        setTimeout(function() {
-            checkFontAwesomeAgain();
-        }, 3000);
+        // Apply basic fallback directly (local Font Awesome is already loaded)
+        applyBasicFallback();
     }
 
     function checkFontAwesomeAgain() {
